@@ -29,4 +29,3 @@ public class OracleDataProviderAdapter extends JdbcDataProviderAdapter {
     }
 
 }
-
