@@ -11,4 +11,3 @@ public interface DataSourceFactory<T extends DataSource> {
     void destroy(DataSource dataSource);
 
 }
-
