@@ -28,8 +28,3 @@ export const PPTPlayer = defaultLazyLoad(
   module => module.StoryPlayer,
 );
 
-export const StoryBoardPreview = defaultLazyLoad(
-  () => import('./Preview'),
-  module => module.StoryPreview,
-);
-
