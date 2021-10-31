@@ -66,3 +66,10 @@ export const selectSelectedPageIds = createSelector(
   },
 );
 
+export const selectShareStoryBoard = createSelector(
+  storyBoardState,
+  storyState => {
+    return Object.values(storyState.storyMap)[0] || undefined;
+  },
+);
+
