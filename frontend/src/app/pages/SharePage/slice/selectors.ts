@@ -61,3 +61,13 @@ export const selectSubVizTokenMap = createSelector(
   shareState => shareState.subVizTokenMap,
 );
 
+export const selectNeedPassword = createSelector(
+  [selectDomain],
+  shareState => shareState.needPassword,
+);
+
+export const selectSharePassword = createSelector(
+  [selectDomain],
+  shareState => shareState.sharePassword,
+);
+
