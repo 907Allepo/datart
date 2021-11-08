@@ -16,21 +16,24 @@
  * limitations under the License.
  */
 
-import usePaletteActionModal from './useFieldActionModal';
-import useI18NPrefix from './useI18NPrefix';
-import useStateModal from './useStateModal';
-
-export interface i18NComponentProps {
-  i18nPrefix?: string;
+function save(key, value) {
+  sessionStorage.setItem(key, value);
 }
 
-const DatartHooks = {
-  useI18NPrefix,
-  usePaletteActionModal,
-  useStateModal,
+function get(key) {
+  return sessionStorage.getItem(key);
+}
+
+function remove(key) {
+  sessionStorage.removeItem(key);
+}
+
+// eslint-disable-next-line import/no-anonymous-default-export
+export default {
+  session: {
+    save,
+    get,
+    remove,
+  },
 };
-
-export { useI18NPrefix, usePaletteActionModal };
-
-export default DatartHooks;
 
