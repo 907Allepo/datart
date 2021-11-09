@@ -20,7 +20,6 @@ import { VizRenderMode } from 'app/pages/DashBoardPage/pages/Dashboard/slice/typ
 import React, { useMemo } from 'react';
 import styled from 'styled-components/macro';
 import { StoryPage } from '../slice/types';
-
 const StoryPageItem: React.FC<{
   page: StoryPage;
   autoFit?: boolean;
@@ -52,7 +51,6 @@ const StoryPageItem: React.FC<{
       className="story-page"
       data-transition={`${effectIn}${' '}${effectOut}`}
       data-transition-speed={speed}
-      // data-background-color={}
     >
       {SlideContent}
     </SectionWrap>
