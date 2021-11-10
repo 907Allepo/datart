@@ -16,17 +16,15 @@
  * limitations under the License.
  */
 
-import { shallow } from 'enzyme';
-import React from 'react';
-import PieChart from '../PieChart';
+import BasicLineChart from '../BasicLineChart';
 
-describe('<PieChart />', () => {
+describe('<BasicLineChart />', () => {
   let component;
   beforeEach(() => {
-    component = shallow(<PieChart />);
+    component = new BasicLineChart();
   });
   test('it should mount', () => {
-    expect(component.length).toBe(1);
+    expect(component).toBeDatartChartModel();
   });
 });
 
