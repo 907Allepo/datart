@@ -16,17 +16,7 @@
  * limitations under the License.
  */
 
-import { shallow } from 'enzyme';
-import React from 'react';
-import PieChart from '../PieChart';
+import { StoryPlayerForShare } from './StoryPlayerForShare';
 
-describe('<PieChart />', () => {
-  let component;
-  beforeEach(() => {
-    component = shallow(<PieChart />);
-  });
-  test('it should mount', () => {
-    expect(component.length).toBe(1);
-  });
-});
+export { StoryPlayerForShare };
 

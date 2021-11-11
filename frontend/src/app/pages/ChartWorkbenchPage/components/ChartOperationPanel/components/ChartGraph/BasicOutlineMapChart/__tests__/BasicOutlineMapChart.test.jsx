@@ -16,17 +16,15 @@
  * limitations under the License.
  */
 
-import { shallow } from 'enzyme';
-import React from 'react';
-import ChinaOutlineMapChart from '../ChinaOutlineMapChart';
+import BasicOutlineMapChart from '../BasicOutlineMapChart';
 
-describe('<ChinaOutlineMapChart />', () => {
+describe('<BasicOutlineMapChart />', () => {
   let component;
   beforeEach(() => {
-    component = shallow(<ChinaOutlineMapChart />);
+    component = new BasicOutlineMapChart();
   });
   test('it should mount', () => {
-    expect(component.length).toBe(1);
+    expect(component).toBeDatartChartModel();
   });
 });
 

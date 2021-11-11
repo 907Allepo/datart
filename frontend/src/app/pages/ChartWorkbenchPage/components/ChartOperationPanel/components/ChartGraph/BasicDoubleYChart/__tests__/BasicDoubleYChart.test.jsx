@@ -15,14 +15,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/**
- * Asynchronously loads the component for NotFoundPage
- */
 
-import { defaultLazyLoad } from 'utils/loadable';
-
-export const LazyChartWorkbenchPage = defaultLazyLoad(
-  () => import('./index'),
-  module => module.default,
-);
+import BasicDoubleYChart from '../BasicDoubleYChart';
+describe('<BasicDoubleYChart />', () => {
+  let component;
+  beforeEach(() => {
+    component = new BasicDoubleYChart();
+  });
+  test('It should mount', () => {
+    expect(component).toBeDatartChartModel();
+  });
+});
 
