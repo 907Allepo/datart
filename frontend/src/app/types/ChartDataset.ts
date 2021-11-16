@@ -1,3 +1,4 @@
+import { PageInfo } from '../pages/MainPage/pages/ViewPage/slice/types';
 /**
  * Datart
  *
@@ -16,20 +17,30 @@
  * limitations under the License.
  */
 
-import ChartConfig from './models/ChartConfig';
+class ChartDataset {
+  id?: string;
+  name?: string;
+  columns?: ChartDatasetMeta[];
+  rows?: string[][];
+  pageInfo?: ChartDatasetPageInfo;
+  script?: string;
 
-export const ChartConfigReducerActionType = {
-  INIT: 'init',
-  STYLE: 'style',
-  DATA: 'data',
-  SETTING: 'setting',
-  I18N: 'i18n',
+  constructor(id, name) {
+    this.id = id;
+    this.name = name;
+    this.columns = [];
+    this.rows = [];
+    this.pageInfo = {};
+  }
+}
+
+export type ChartDatasetPageInfo = Partial<PageInfo>;
+
+export type ChartDatasetMeta = {
+  name?: string;
+  type?: string;
+  primaryKey?: boolean;
 };
 
-export type ChartConfigPayloadType = {
-  init?: ChartConfig;
-  ancestors?: number[];
-  value?: any;
-  needRefresh?: boolean;
-};
+export default ChartDataset;
 
