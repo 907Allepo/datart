@@ -19,9 +19,7 @@
 package datart.data.provider.calcite.dialect;
 
 import org.apache.calcite.sql.dialect.ClickHouseSqlDialect;
-import org.springframework.stereotype.Component;
 
-@Component
 public class ClickHouseSqlDialectSupport extends ClickHouseSqlDialect implements FetchAndOffsetSupport {
 
     private ClickHouseSqlDialectSupport(Context context) {
