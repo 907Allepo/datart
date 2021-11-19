@@ -16,39 +16,21 @@
  * limitations under the License.
  */
 
-package datart.data.provider.base;
+package datart.data.provider.calcite.dialect;
 
-import lombok.Data;
+import datart.data.provider.jdbc.JdbcDriverInfo;
+import org.apache.calcite.sql.SqlNode;
+import org.apache.calcite.sql.SqlWriter;
 
-import javax.validation.constraints.NotBlank;
+public class ImpalaSqlDialectSupport extends CustomSqlDialect implements FetchAndOffsetSupport {
 
-@Data
-public class JdbcDriverInfo {
+    public ImpalaSqlDialectSupport(JdbcDriverInfo driverInfo) {
+        super(driverInfo);
+    }
 
-    @NotBlank
-    private String dbType;
-
-    private String version;
-
-    @NotBlank
-    private String name;
-
-    @NotBlank
-    private String driverClass;
-
-    @NotBlank
-    private String literalQuote;
-
-    @NotBlank
-    private String identifierQuote;
-
-    private String identifierEndQuote;
-
-    private String literalEndQuote;
-
-    private String adapterClass;
-
-    private String urlPrefix;
-
+    @Override
+    public void unparseOffsetFetch(SqlWriter writer, SqlNode offset, SqlNode fetch) {
+        super.unparseFetchUsingLimit(writer, offset, fetch);
+    }
 }
 
