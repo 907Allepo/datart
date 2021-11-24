@@ -17,9 +17,10 @@
  */
 import { DatePicker } from 'antd';
 import React, { memo } from 'react';
-import { PickerMode } from '../../../types';
-export const SingleTimeSet: React.FC<{
-  pickerMode: PickerMode;
+import { PickerType } from '../../../types';
+const { RangePicker } = DatePicker;
+export const RangeTimeSet: React.FC<{
+  pickerMode: PickerType;
 }> = memo(({ pickerMode }) => {
   function onChange(date, dateString) {
     console.log(date, dateString);
@@ -28,9 +29,9 @@ export const SingleTimeSet: React.FC<{
   return (
     <>
       {pickerMode === 'dateTime' ? (
-        <DatePicker showTime onChange={onChange} />
+        <RangePicker showTime onChange={onChange} />
       ) : (
-        <DatePicker onChange={onChange} picker={pickerMode as any} />
+        <RangePicker onChange={onChange} picker={pickerMode as any} />
       )}
     </>
   );
