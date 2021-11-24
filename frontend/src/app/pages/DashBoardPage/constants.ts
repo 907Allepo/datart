@@ -176,3 +176,8 @@ export const SQL_OPERATOR_OPTIONS = {
   ],
 };
 
+export const WIDGET_TITLE_ALIGN_OPTIONS = [
+  { name: '左', value: TEXT_ALIGN_ENUM.left },
+  { name: '中', value: TEXT_ALIGN_ENUM.center },
+];
+
