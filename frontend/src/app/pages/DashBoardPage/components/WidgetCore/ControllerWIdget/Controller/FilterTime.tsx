@@ -16,7 +16,8 @@
  * limitations under the License.
  */
 
-import { DatePicker } from 'antd';
+import { DatePicker, FormItemProps } from 'antd';
+import { PickerType } from 'app/pages/DashBoardPage/pages/BoardEditor/components/ControllerWidgetPanel/types';
 import moment from 'moment';
 import { FC, memo, useEffect, useState } from 'react';
 interface FilterTimeProps {
@@ -42,6 +43,37 @@ const FilterTime: FC<FilterTimeProps> = memo(({ value, onTimeChange }) => {
     />
   );
 });
+export interface SingleTimeSetProps extends FormItemProps<any> {
+  pickerType: PickerType;
+  value?: any;
+  onChange?: any;
+}
+export const SingleTimeSet: React.FC<SingleTimeSetProps> = memo(
+  ({ pickerType, value, onChange }) => {
+    function _onChange(date, dateString) {
+      onChange?.(date);
+    }
 
+    return (
+      <>
+        {pickerType === 'dateTime' ? (
+          <DatePicker
+            allowClear={true}
+            value={value?.[0]}
+            showTime
+            onChange={_onChange}
+          />
+        ) : (
+          <DatePicker
+            allowClear={true}
+            value={value?.[0]}
+            onChange={_onChange}
+            picker={pickerType as any}
+          />
+        )}
+      </>
+    );
+  },
+);
 export default FilterTime;
 
