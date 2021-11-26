@@ -57,7 +57,7 @@ export const TimeController: React.FC<SingleTimeSetProps> = memo(
         return onChange(null);
       }
       const formatTemp = 'YYYY-MM-DD HH:mm:ss';
-      const newValues = [time.format(formatTemp)];
+      const newValues = time.format(formatTemp);
       onChange(newValues);
     };
 

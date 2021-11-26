@@ -28,7 +28,7 @@ export interface TextControllerProps {
   required?: boolean;
 }
 
-export const SelectControllerForm: React.FC<TextControllerProps> = memo(
+export const TextControllerForm: React.FC<TextControllerProps> = memo(
   ({ label, name, required, ...rest }) => {
     return (
       <Form.Item
@@ -37,20 +37,26 @@ export const SelectControllerForm: React.FC<TextControllerProps> = memo(
         validateTrigger={['onChange', 'onBlur']}
         rules={[{ required: false }]}
       >
-        <SelectController {...rest} />
+        <TextController {...rest} />
       </Form.Item>
     );
   },
 );
-export const SelectController: React.FC<TextControllerProps> = memo(
+export const TextController: React.FC<TextControllerProps> = memo(
   ({ onChange, value }) => {
+    const _onChange = e => {
+      if (!e.target.value) {
+        return onChange(null);
+      }
+      onChange(e.target.value);
+    };
     return (
       <StyledWrap>
         <span className="control-input ">
           <Input
             value={value}
             allowClear={true}
-            onChange={onChange}
+            onChange={_onChange}
             className="control-input-input"
           />
         </span>
