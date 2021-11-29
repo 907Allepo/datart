@@ -16,35 +16,25 @@
  * limitations under the License.
  */
 
-package datart.server.base.exception;
+package datart.core.base.exception;
 
-import datart.core.base.exception.BaseException;
+public class ServerException extends BaseException {
 
-public class ParamException extends BaseException {
-
-    public ParamException(String message) {
+    public ServerException(String message) {
         super(message);
     }
 
-    public ParamException(String message, int errCode) {
+    public ServerException(String message, int errCode) {
         super(message);
         setErrCode(errCode);
     }
 
-    public ParamException() {
+    public ServerException() {
         super();
     }
 
-    public ParamException(String message, Throwable cause) {
+    public ServerException(String message, Throwable cause) {
         super(message, cause);
-    }
-
-    public ParamException(Throwable cause) {
-        super(cause);
-    }
-
-    public ParamException(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
-        super(message, cause, enableSuppression, writableStackTrace);
     }
 }
 
