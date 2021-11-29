@@ -16,24 +16,35 @@
  * limitations under the License.
  */
 
-package datart.server.base.exception;
+package datart.core.base.exception;
 
 import datart.core.base.exception.BaseException;
 
-public class NotFoundException extends BaseException {
+public class ParamException extends BaseException {
 
-    public NotFoundException(String message) {
+    public ParamException(String message) {
         super(message);
     }
 
-    public NotFoundException(String message, int errCode) {
+    public ParamException(String message, int errCode) {
         super(message);
-        this.setErrCode(errCode);
+        setErrCode(errCode);
     }
 
-    public NotFoundException() {
+    public ParamException() {
         super();
     }
 
+    public ParamException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
+    public ParamException(Throwable cause) {
+        super(cause);
+    }
+
+    public ParamException(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause, enableSuppression, writableStackTrace);
+    }
 }
 
