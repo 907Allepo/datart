@@ -336,6 +336,6 @@ export type ChartConfig = {
   styles?: ChartStyleSectionConfig[];
   settings?: ChartStyleSectionConfig[];
   i18ns?: ChartI18NSectionConfig[];
-  _evn?: string;
+  _env?: string;
 };
 
