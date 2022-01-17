@@ -17,9 +17,10 @@
  */
 
 import { ChartDataViewMeta } from 'app/types/ChartDataViewMeta';
+import { ChartConfig } from './ChartConfig';
 
 export type ChartConfigDTO = {
-  chartConfig: string;
+  chartConfig: ChartConfig;
   chartGraphId: string;
   computedFields: ChartDataViewMeta[];
   aggregation: boolean;
