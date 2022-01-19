@@ -171,3 +171,15 @@ export interface SelectVizFolderTree {
   getDisabled: (o: FolderViewModel, path: string[]) => boolean;
 }
 
+export interface CopyDashboardParams {
+  viz: {
+    id: string;
+    name: string;
+    index: number | null;
+    config: string;
+    parentId?: string | null;
+  };
+  dashboardId?: string;
+  resolve: () => void;
+}
+
