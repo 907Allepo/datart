@@ -85,7 +85,7 @@ export const AddMedia: React.FC<{}> = () => {
       trigger={['click']}
     >
       <Tooltip title={t('media')}>
-        <ToolbarButton icon={<AppstoreAddOutlined />}></ToolbarButton>
+        <ToolbarButton icon={<AppstoreAddOutlined />} />
       </Tooltip>
     </Dropdown>
   );
