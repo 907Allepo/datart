@@ -121,3 +121,8 @@ export const selectPreviewCharts = createSelector(
   vizState => vizState.chartPreviews,
 );
 
+export const selectSliderVisible = createSelector(
+  [selectDomain],
+  vizState => vizState.isSliderVisible,
+);
+

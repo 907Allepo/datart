@@ -109,3 +109,8 @@ export const selectArchivedListLoading = createSelector(
   viewState => viewState.archivedListLoading,
 );
 
+export const selectSliderVisible = createSelector(
+  [selectDomain],
+  vizState => vizState.isSliderVisible,
+);
+
