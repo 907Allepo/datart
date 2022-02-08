@@ -1,4 +1,3 @@
-import { PageInfo } from '../pages/MainPage/pages/ViewPage/slice/types';
 /**
  * Datart
  *
@@ -17,30 +16,11 @@ import { PageInfo } from '../pages/MainPage/pages/ViewPage/slice/types';
  * limitations under the License.
  */
 
-class ChartDataset {
-  id?: string;
-  name?: string;
-  columns?: ChartDatasetMeta[];
-  rows?: string[][];
-  pageInfo?: ChartDatasetPageInfo;
-  script?: string;
+import { message } from 'antd';
 
-  constructor(id, name) {
-    this.id = id;
-    this.name = name;
-    this.columns = [];
-    this.rows = [];
-    this.pageInfo = {};
+export function rejectedActionMessageHandler(_, action) {
+  if (action?.error) {
+    message.error(action?.error.message);
   }
 }
-
-export type ChartDatasetPageInfo = Partial<PageInfo>;
-
-export type ChartDatasetMeta = {
-  name?: string;
-  type?: string;
-  primaryKey?: boolean;
-};
-
-export default ChartDataset;
 
