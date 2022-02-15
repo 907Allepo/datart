@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import ChartJSChart from './ChartJSChart';
-
-export default ChartJSChart;
+export const VERSION_BETA_0 = '1.0.0-beta.0';
+export const VERSION_BETA_1 = '1.0.0-beta.1';
+export const VERSION_LIST = [VERSION_BETA_0, VERSION_BETA_1];
 
