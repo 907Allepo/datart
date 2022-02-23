@@ -57,3 +57,8 @@ export const selectModifyPasswordLoading = createSelector(
   appState => appState.modifyPasswordLoading,
 );
 
+export const selectOauth2Clients = createSelector(
+  [selectDomain],
+  appState => appState.oauth2Clients,
+);
+
