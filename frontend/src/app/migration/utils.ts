@@ -15,8 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { createContext } from 'react';
-import { BoardInfo } from '../pages/Board/slice/types';
 
-export const BoardInfoContext = createContext<BoardInfo>({} as BoardInfo);
+import { VERSION_LIST } from './constants';
+
+export const versionCanDo = (curVersion: string, testVersion?: string) => {
+  let testVersionIndex = VERSION_LIST.indexOf(testVersion || '');
+  if (testVersionIndex === -1) return true;
+  let curVersionIndex = VERSION_LIST.indexOf(curVersion);
+  return curVersionIndex >= testVersionIndex;
+};
 
