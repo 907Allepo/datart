@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-import { OperatorTypes } from '../ConditionStylePanel/types';
-export interface ScorecardConditionStyleFormValues {
+import { OperatorTypes } from '../ConditionalStyle/types';
+export interface ScorecardConditionalStyleFormValues {
   uid: string;
   target: { name?: string; type?: any };
   metricKey: string;

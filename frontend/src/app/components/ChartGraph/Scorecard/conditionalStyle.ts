@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-import { ConditionStyleFormValues } from 'app/components/FormGenerator/Customize/ConditionStylePanel';
-import { OperatorTypes } from 'app/components/FormGenerator/Customize/ConditionStylePanel/types';
+import { OperatorTypes } from 'app/components/FormGenerator/Customize/ConditionalStyle/types';
+import { ScorecardConditionalStyleFormValues } from 'app/components/FormGenerator/Customize/ScorecardConditionalStyle/types';
 import { CSSProperties } from 'react';
 
 const isMatchedTheCondition = (
@@ -99,12 +99,12 @@ const deleteUndefinedProps = props => {
 const getTheSameRange = (list, key) =>
   list?.filter(item => item?.metricKey === key);
 
-export const getCustomBodyCellStyle = (
+export const getConditionalStyle = (
   cellValue: any,
-  conditionStyle: ConditionStyleFormValues[],
+  conditionalStyle: ScorecardConditionalStyleFormValues[],
   metricKey: string,
 ): CSSProperties => {
-  const currentConfigs = getTheSameRange(conditionStyle, metricKey);
+  const currentConfigs = getTheSameRange(conditionalStyle, metricKey);
   if (!currentConfigs?.length) {
     return {};
   }
@@ -120,7 +120,7 @@ export const getCustomBodyCellStyle = (
       },
     );
   } catch (error) {
-    console.error('getCustomBodyCellStyle | error ', error);
+    console.error('getConditionalStyle | error ', error);
   }
   return deleteUndefinedProps(cellStyle);
 };

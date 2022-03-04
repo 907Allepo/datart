@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-import ConditionStylePanel from './ConditionalStylePanel';
+import ConditionalStyle from './ConditionalStyle';
 
 export * from './types';
-export default ConditionStylePanel;
+export default ConditionalStyle;
 

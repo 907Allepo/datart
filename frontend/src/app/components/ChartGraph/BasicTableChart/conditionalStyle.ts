@@ -16,8 +16,8 @@
  * limitations under the License.
  */
 
-import { ConditionStyleFormValues } from 'app/components/FormGenerator/Customize/ConditionStylePanel';
-import { OperatorTypes } from 'app/components/FormGenerator/Customize/ConditionStylePanel/types';
+import { ConditionalStyleFormValues } from 'app/components/FormGenerator/Customize/ConditionalStyle';
+import { OperatorTypes } from 'app/components/FormGenerator/Customize/ConditionalStyle/types';
 import { CSSProperties } from 'react';
 
 const isMatchedTheCondition = (
@@ -101,9 +101,9 @@ const deleteUndefinedProps = props => {
 
 export const getCustomBodyCellStyle = (
   cellValue: any,
-  conditionStyle: ConditionStyleFormValues[],
+  conditionalStyle: ConditionalStyleFormValues[],
 ): CSSProperties => {
-  const currentConfigs = getTheSameRange(conditionStyle, 'cell');
+  const currentConfigs = getTheSameRange(conditionalStyle, 'cell');
   if (!currentConfigs?.length) {
     return {};
   }
@@ -126,10 +126,10 @@ export const getCustomBodyCellStyle = (
 
 export const getCustomBodyRowStyle = (
   rowRecord: { [k in string]: any },
-  conditionStyle: ConditionStyleFormValues[],
+  conditionalStyle: ConditionalStyleFormValues[],
 ): CSSProperties => {
-  const currentConfigs: ConditionStyleFormValues[] = getTheSameRange(
-    conditionStyle,
+  const currentConfigs: ConditionalStyleFormValues[] = getTheSameRange(
+    conditionalStyle,
     'row',
   );
   if (!currentConfigs?.length) {

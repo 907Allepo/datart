@@ -16,25 +16,26 @@
  * limitations under the License.
  */
 
-import { Col, Form, Input, InputNumber, Modal, Radio, Row, Select } from 'antd';
+import { Col, Form, Input, InputNumber, Modal, Row, Select } from 'antd';
 import { ColorPickerPopover } from 'app/components/ColorPicker';
 import { ColumnTypes } from 'app/pages/MainPage/pages/ViewPage/constants';
 import { memo, useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { isEmpty } from 'utils/object';
 import {
-  ConditionOperatorTypes,
-  ConditionStyleFormValues,
-  ConditionStyleRange,
+  ConditionalOperatorTypes,
   OperatorTypes,
   OperatorTypesLocale,
-} from './types';
+} from '../ConditionalStyle/types';
+import { ScorecardConditionalStyleFormValues } from './types';
 
 interface AddProps {
   context?: any;
+  allItems?: any[];
   translate?: (title: string, options?: any) => string;
   visible: boolean;
-  values: ConditionStyleFormValues;
-  onOk: (values: ConditionStyleFormValues) => void;
+  values: ScorecardConditionalStyleFormValues;
+  onOk: (values: ScorecardConditionalStyleFormValues) => void;
   onCancel: () => void;
 }
 
@@ -44,18 +45,19 @@ export default function Add({
   visible,
   onOk,
   onCancel,
-  context: { label, type },
+  context,
+  allItems,
 }: AddProps) {
   const [colors] = useState([
     {
-      name: 'background',
-      label: t('conditionStyleTable.header.color.background'),
-      value: undefined,
+      name: 'textColor',
+      label: t('conditionalStyleTable.header.color.text'),
+      value: '#495057',
     },
     {
-      name: 'textColor',
-      label: t('conditionStyleTable.header.color.text'),
-      value: undefined,
+      name: 'background',
+      label: t('conditionalStyleTable.header.color.background'),
+      value: 'transparent',
     },
   ]);
   const [operatorSelect, setOperatorSelect] = useState<
@@ -64,12 +66,13 @@ export default function Add({
   const [operatorValue, setOperatorValue] = useState<OperatorTypes>(
     OperatorTypes.Equal,
   );
-  const [form] = Form.useForm<ConditionStyleFormValues>();
+  const [form] = Form.useForm<ScorecardConditionalStyleFormValues>();
+  const [type] = useState(ColumnTypes.Number);
 
   useEffect(() => {
     if (type) {
       setOperatorSelect(
-        ConditionOperatorTypes[type]?.map(item => ({
+        ConditionalOperatorTypes[type]?.map(item => ({
           label: `${OperatorTypesLocale[item]} [${item}]`,
           value: item,
         })),
@@ -77,31 +80,34 @@ export default function Add({
     } else {
       setOperatorSelect([]);
     }
-  }, [type]);
+  }, []);
 
   useEffect(() => {
     // !重置form
     if (visible) {
-      const result: Partial<ConditionStyleFormValues> =
+      const result: Partial<ScorecardConditionalStyleFormValues> =
         Object.keys(values).length === 0
           ? {
-              range: ConditionStyleRange.Cell,
               operator: OperatorTypes.Equal,
+              color: {
+                background: 'transparent',
+                textColor: '#495057',
+              },
+              metricKey: allItems?.[0]?.value,
             }
           : values;
-
       form.setFieldsValue(result);
       setOperatorValue(result.operator ?? OperatorTypes.Equal);
     }
-  }, [form, visible, values, label]);
+  }, [form, visible, values, allItems]);
 
   const modalOk = () => {
     form.validateFields().then(values => {
       onOk({
         ...values,
         target: {
-          name: label,
-          type,
+          name: context?.label,
+          type: context?.type,
         },
       });
     });
@@ -129,7 +135,7 @@ export default function Add({
           <Select
             mode="tags"
             notFoundContent={
-              <>{t('conditionStyleTable.modal.notFoundContent')}</>
+              <>{t('conditionalStyleTable.modal.notFoundContent')}</>
             }
           />
         );
@@ -143,13 +149,13 @@ export default function Add({
   return (
     <Modal
       destroyOnClose
-      title={t('conditionStyleTable.modal.title')}
+      title={t('conditionalStyleTable.modal.title')}
       visible={visible}
       onOk={modalOk}
       onCancel={onCancel}
     >
       <Form
-        name="condition-style-form"
+        name="scorecard-conditional-style-form"
         labelAlign="left"
         labelCol={{ span: 8 }}
         wrapperCol={{ span: 16 }}
@@ -162,22 +168,26 @@ export default function Add({
         </Form.Item>
 
         <Form.Item
-          label={t('conditionStyleTable.header.range.title')}
-          name="range"
+          label={t('viz.palette.data.metrics', true)}
+          name="metricKey"
           rules={[{ required: true }]}
         >
-          <Radio.Group>
-            <Radio.Button value="cell">
-              {t('conditionStyleTable.header.range.cell')}
-            </Radio.Button>
-            <Radio.Button value="row">
-              {t('conditionStyleTable.header.range.row')}
-            </Radio.Button>
-          </Radio.Group>
+          <Select>
+            {allItems?.map((o, index) => {
+              const label = isEmpty(o['label']) ? o : o.label;
+              const key = isEmpty(o['key']) ? index : o.key;
+              const value = isEmpty(o['value']) ? o : o.value;
+              return (
+                <Select.Option key={key} value={value}>
+                  {label}
+                </Select.Option>
+              );
+            })}
+          </Select>
         </Form.Item>
 
         <Form.Item
-          label={t('conditionStyleTable.header.operator')}
+          label={t('conditionalStyleTable.header.operator')}
           name="operator"
           rules={[{ required: true }]}
         >
@@ -186,7 +196,7 @@ export default function Add({
 
         {operatorValue !== OperatorTypes.IsNull ? (
           <Form.Item
-            label={t('conditionStyleTable.header.value')}
+            label={t('conditionalStyleTable.header.value')}
             name="value"
             rules={[{ required: true }]}
           >
@@ -194,7 +204,7 @@ export default function Add({
           </Form.Item>
         ) : null}
 
-        <Form.Item label={t('conditionStyleTable.header.color.title')}>
+        <Form.Item label={t('conditionalStyleTable.header.color.title')}>
           <Row gutter={24} align="middle">
             {colors.map(({ label, value, name }) => (
               <Form.Item key={label} name={['color', name]} noStyle>
