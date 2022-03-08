@@ -115,3 +115,8 @@ export const selectArchivedListLoading = createSelector(
   viewState => viewState.archivedListLoading,
 );
 
+export const selectDatabaseSchemaLoading = createSelector(
+  [selectDomain],
+  viewState => viewState.databaseSchemaLoading,
+);
+
