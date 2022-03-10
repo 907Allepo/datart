@@ -280,3 +280,9 @@ export const WIDGET_TITLE_ALIGN_OPTIONS = [
   { name: '中', value: TEXT_ALIGN_ENUM.center },
 ];
 
+export const DefaultWidgetData = {
+  id: '',
+  columns: [],
+  rows: [],
+};
+
