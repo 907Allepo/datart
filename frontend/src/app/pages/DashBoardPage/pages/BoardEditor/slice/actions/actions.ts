@@ -283,3 +283,8 @@ export const addVariablesToBoard =
     dispatch(editBoardStackActions.updateQueryVariables(newVariables));
   };
 
+export const clearActiveWidgets = () => dispatch => {
+  dispatch(editWidgetInfoActions.clearSelectedWidgets());
+  dispatch(editDashBoardInfoActions.changeShowBlockMask(true));
+};
+
