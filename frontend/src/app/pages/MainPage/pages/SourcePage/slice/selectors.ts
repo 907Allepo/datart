@@ -68,3 +68,8 @@ export const selectDeleteSourceLoading = createSelector(
   sourceState => sourceState.deleteSourceLoading,
 );
 
+export const selectSyncSourceSchemaLoading = createSelector(
+  [selectDomain],
+  sourceState => sourceState.syncSourceSchemaLoading,
+);
+
