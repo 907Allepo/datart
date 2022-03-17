@@ -16,7 +16,20 @@
  * limitations under the License.
  */
 
-import ReChartsChart from './ReChartsChart';
+import { migrateChartConfig } from '..';
+import { alpha3 } from '../alpha3';
+jest.mock('../alpha3');
 
-export default ReChartsChart;
+describe('migrateChartConfig Test', () => {
+  test('should not begin migration if config is empty', () => {
+    const config = undefined;
+    expect(migrateChartConfig(config)).toEqual(config);
+  });
+
+  test('should not begin migration if config is empty', () => {
+    const config = {} as any;
+    migrateChartConfig(config);
+    expect(alpha3).toHaveBeenCalledTimes(1);
+  });
+});
 
