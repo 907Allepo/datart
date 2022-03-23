@@ -19,6 +19,7 @@ import { migrateBoardConfig } from 'app/migration/BoardConfig/migrateBoardConfig
 import {
   BoardInfo,
   BoardType,
+  ColsKeyType,
   Dashboard,
   DashboardConfig,
   DataChart,
@@ -188,5 +189,23 @@ export const getChartDataView = (views: View[], dataCharts: DataChart[]) => {
     viewViews.push(viewView);
   });
   return viewViews;
+};
+
+export const getBoardMarginPadding = (
+  boardConfig: DashboardConfig,
+  colsKey: ColsKeyType,
+) => {
+  const { margin, containerPadding, mobileMargin, mobileContainerPadding } =
+    boardConfig;
+  const isMobile = colsKey === 'sm';
+  return isMobile
+    ? {
+        curMargin: mobileMargin || [MIN_MARGIN, MIN_MARGIN],
+        curPadding: mobileContainerPadding || [MIN_PADDING, MIN_PADDING],
+      }
+    : {
+        curMargin: margin,
+        curPadding: containerPadding,
+      };
 };
 
