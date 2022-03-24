@@ -1,14 +1,14 @@
-/**
+/*
  * Datart
- *
+ * <p>
  * Copyright 2021
- *
+ * <p>
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
+ * <p>
+ * http://www.apache.org/licenses/LICENSE-2.0
+ * <p>
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -16,10 +16,26 @@
  * limitations under the License.
  */
 
-import { defaultLazyLoad } from 'utils/loadable';
+package datart.server.base.params;
 
-export const LazySharePage = defaultLazyLoad(
-  () => import('./index'),
-  module => module.default,
-);
+import datart.security.base.ResourceType;
+import lombok.Data;
+
+import javax.validation.constraints.NotNull;
+import java.util.Date;
+
+@Data
+public class ShareAuthorizedToken {
+
+    private String permissionBy;
+
+    @NotNull
+    private ResourceType vizType;
+
+    @NotNull
+    private String vizId;
+
+    private Date expiryDate;
+
+}
 
