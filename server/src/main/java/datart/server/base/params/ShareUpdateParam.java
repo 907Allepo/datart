@@ -18,39 +18,32 @@
 
 package datart.server.base.params;
 
-import datart.security.base.ResourceType;
+import datart.core.base.consts.ShareAuthenticationMode;
+import datart.core.base.consts.ShareRowPermissionBy;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.Future;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
+import java.util.Set;
 
 @Data
-public class Share {
-
-    private String shareUser;
-
-    @NotNull
-    private ResourceType vizType;
-
-    @NotNull
-    private String vizId;
-
-//    @NotNull
-//    private ShareType shareType;
-
-    private boolean usePassword;
-
-    private String password;
-
-//    private SharePermission sharePermission;
+@EqualsAndHashCode(callSuper = true)
+public class ShareUpdateParam extends BaseUpdateParam {
 
     @Future
     private Date expiryDate;
 
-//    private Set<String> roles;
-//
-//    private Set<String> users;
+    @NotNull
+    private ShareAuthenticationMode authenticationMode;
+
+    @NotNull
+    private ShareRowPermissionBy rowPermissionBy;
+
+    private Set<String> roles;
+
+    private String authenticationCode;
 
 }
 

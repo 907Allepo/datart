@@ -16,14 +16,26 @@
  * limitations under the License.
  */
 
-package datart.core.base.consts;
+package datart.server.base.params;
 
-public enum ShareType {
+import datart.security.base.ResourceType;
+import lombok.Data;
 
-    TOKEN_SHARE,
+import javax.validation.constraints.NotNull;
+import java.util.Date;
 
-    PASSWORD_SHARE,
+@Data
+public class ShareAuthorizedToken {
 
-    AUTH_SHARE
+    private String permissionBy;
+
+    @NotNull
+    private ResourceType vizType;
+
+    @NotNull
+    private String vizId;
+
+    private Date expiryDate;
+
 }
 
