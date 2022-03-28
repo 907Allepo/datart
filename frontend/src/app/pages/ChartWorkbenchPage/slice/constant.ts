@@ -16,10 +16,11 @@
  * limitations under the License.
  */
 
-export enum ChartLifecycle {
-  MOUNTED = 'mounted',
-  UPDATED = 'updated',
-  RESIZE = 'resize',
-  UNMOUNTED = 'unmount',
-}
+export const ChartConfigReducerActionType = {
+  INIT: 'init',
+  STYLE: 'style',
+  DATA: 'data',
+  SETTING: 'setting',
+  I18N: 'i18n',
+};
 

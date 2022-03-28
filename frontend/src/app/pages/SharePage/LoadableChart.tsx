@@ -16,27 +16,10 @@
  * limitations under the License.
  */
 
-import { View } from 'app/types/View';
-import { ChartDataViewMeta } from './ChartDataViewMeta';
+import { defaultLazyLoad } from 'utils/loadable';
 
-export enum ChartDataViewFieldType {
-  STRING = 'STRING',
-  NUMERIC = 'NUMERIC',
-  DATE = 'DATE',
-}
-
-export enum ChartDataViewFieldCategory {
-  Field = 'field',
-  Variable = 'variable',
-  ComputedField = 'computedField',
-  AggregateComputedField = 'aggregateComputedField',
-}
-
-export type ChartDataView = Omit<View, 'model'> & {
-  meta?: ChartDataViewMeta[];
-  computedFields?: ChartDataViewMeta[];
-  orgId?: string;
-};
-
-export default ChartDataView;
+export const LazyShareChart = defaultLazyLoad(
+  () => import('./ShareChart'),
+  module => module.default,
+);
 
