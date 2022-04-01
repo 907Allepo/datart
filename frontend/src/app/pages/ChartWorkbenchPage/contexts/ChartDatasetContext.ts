@@ -17,10 +17,12 @@
  */
 
 import ChartDataSetDTO from 'app/types/ChartDataSet';
+import { DrillOption } from 'app/types/ChartDrillOption';
 import { createContext } from 'react';
 
 const ChartDatasetContext = createContext<{
   dataset?: ChartDataSetDTO;
+  drillOption?: DrillOption;
   onRefreshDataset?: () => void;
 }>({
   dataset: {},
