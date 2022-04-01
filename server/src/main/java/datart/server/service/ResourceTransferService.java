@@ -15,15 +15,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package datart.server.service;
 
-package datart.core.base.consts;
+import datart.server.base.transfer.ImportStrategy;
+import datart.server.base.transfer.TransferConfig;
+import datart.server.base.transfer.model.ResourceTransferModel;
 
-public enum ShareType {
+import java.util.List;
+import java.util.Set;
 
-    TOKEN_SHARE,
+public interface ResourceTransferService<T, R extends ResourceTransferModel> {
 
-    PASSWORD_SHARE,
+    List<T> getAllParents(String id);
 
-    AUTH_SHARE
+    R exportResource(TransferConfig transferConfig, String... ids);
+
+    boolean importResource(R model, ImportStrategy strategy, String orgId, Set<String> requireTransfer);
 }
 

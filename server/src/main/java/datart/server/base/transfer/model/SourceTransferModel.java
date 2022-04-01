@@ -16,41 +16,31 @@
  * limitations under the License.
  */
 
-package datart.server.base.params;
+package datart.server.base.transfer.model;
 
-import datart.security.base.ResourceType;
+import datart.core.entity.Source;
 import lombok.Data;
 
-import javax.validation.constraints.Future;
-import javax.validation.constraints.NotNull;
-import java.util.Date;
+import java.io.Serializable;
+import java.util.List;
+import java.util.Map;
 
 @Data
-public class Share {
+public class SourceTransferModel extends ResourceTransferModel {
 
-    private String shareUser;
+    private List<MainModel> mainModels;
 
-    @NotNull
-    private ResourceType vizType;
+    private List<Source> parents;
 
-    @NotNull
-    private String vizId;
+    @Override
+    public String getVizName() {
+        return mainModels.get(0).source.getName();
+    }
 
-//    @NotNull
-//    private ShareType shareType;
-
-    private boolean usePassword;
-
-    private String password;
-
-//    private SharePermission sharePermission;
-
-    @Future
-    private Date expiryDate;
-
-//    private Set<String> roles;
-//
-//    private Set<String> users;
-
+    @Data
+    public static class MainModel  implements Serializable {
+        private Source source;
+        private Map<String, byte[]> files;
+    }
 }
 
