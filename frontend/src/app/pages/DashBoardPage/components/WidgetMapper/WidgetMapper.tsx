@@ -19,9 +19,9 @@ import { memo, useContext } from 'react';
 import { BoardType, MediaWidgetType } from '../../pages/Board/slice/types';
 import { ControllerWIdget } from '../Widget/ControllerWIdget/ControllerWIdget';
 import { DataChartWidget } from '../Widget/DataChartWidget/DataChartWidget';
+import { QueryBtnWidget } from '../Widget/QueryBtnWidget/QueryBtnWidget';
+import { ResetBtnWidget } from '../Widget/ResetBtnWidget/ResetBtnWidget';
 import { TabWidget } from '../Widget/TabWidget/TabWidget';
-import { QueryWidget } from '../WidgetCore/ButtonWidget/QueryWidget';
-import { ResetWidget } from '../WidgetCore/ButtonWidget/ResetWidget';
 import { WidgetDataProvider } from '../WidgetProvider/WidgetDataProvider';
 import { WidgetContext } from '../WidgetProvider/WidgetProvider';
 import { MediaWidgetMapper } from './MediaWidgetMapper';
@@ -41,7 +41,7 @@ export const WidgetMapper: React.FC<{
           boardId={widget.dashboardId}
           boardEditing={boardEditing}
         >
-          <DataChartWidget />
+          <DataChartWidget hideTitle={false} />
         </WidgetDataProvider>
       );
     case 'media':
@@ -49,7 +49,7 @@ export const WidgetMapper: React.FC<{
       return <MediaWidgetMapper subType={mediaSubType} />;
     case 'container':
       // const containerSubType: MediaWidgetType = widget.config.content.type;
-      return <TabWidget />;
+      return <TabWidget hideTitle={false} />;
     case 'controller':
       return (
         <WidgetDataProvider
@@ -61,9 +61,9 @@ export const WidgetMapper: React.FC<{
         </WidgetDataProvider>
       );
     case 'query':
-      return <QueryWidget />;
+      return <QueryBtnWidget />;
     case 'reset':
-      return <ResetWidget />;
+      return <ResetBtnWidget />;
     default:
       return <div>default widget</div>;
   }
