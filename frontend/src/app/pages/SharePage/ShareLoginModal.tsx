@@ -23,12 +23,7 @@ function ShareLoginModal({ visible, onChange }) {
   return (
     visible && (
       <LoginWrapper>
-        <LoginForm
-          noSwithUser={true}
-          noForget={true}
-          noRegister={true}
-          onPropsLogin={onChange}
-        />
+        <LoginForm modal={true} onLogin={onChange} />
       </LoginWrapper>
     )
   );
