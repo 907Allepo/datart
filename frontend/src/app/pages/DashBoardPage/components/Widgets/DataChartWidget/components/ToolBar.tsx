@@ -33,7 +33,7 @@ import {
 import { StyledWidgetToolBar } from '../../../WidgetToolBar/StyledWidgetToolBar';
 import { WidgetActionDropdown } from '../../../WidgetToolBar/WidgetActionDropdown';
 
-export const WidgetToolBar: FC = memo(() => {
+export const ToolBar: FC = memo(() => {
   const { editing: boardEditing } = useContext(BoardContext);
   const { onWidgetClearLinkage, onWidgetGetData } =
     useContext(WidgetActionContext);
