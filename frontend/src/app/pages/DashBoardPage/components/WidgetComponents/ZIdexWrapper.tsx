@@ -16,7 +16,15 @@
  * limitations under the License.
  */
 import { memo } from 'react';
-export const Comp: React.FC<{}> = memo(() => {
-  return <>init Comp </>;
+import styled from 'styled-components/macro';
+export const ZIdexWrapper: React.FC<{}> = memo(props => {
+  return <Wrapper>{props.children} </Wrapper>;
 });
+const Wrapper = styled.div`
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+`;
 

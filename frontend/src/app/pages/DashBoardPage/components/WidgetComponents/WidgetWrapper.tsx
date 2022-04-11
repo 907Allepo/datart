@@ -22,7 +22,7 @@ import {
 } from 'app/pages/DashBoardPage/pages/Board/slice/types';
 import { memo } from 'react';
 import styled from 'styled-components/macro';
-import { getWidgetSomeStyle } from '../utils/widget';
+import { getWidgetSomeStyle } from '../../utils/widget';
 
 export const WidgetWrapper: React.FC<{
   background: BackgroundConfig;
