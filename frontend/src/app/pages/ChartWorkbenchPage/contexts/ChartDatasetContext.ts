@@ -16,15 +16,12 @@
  * limitations under the License.
  */
 
-import { ChartDrillOption } from 'app/models/ChartDrillOption';
 import ChartDataSetDTO from 'app/types/ChartDataSet';
 import { createContext } from 'react';
 
 const ChartDatasetContext = createContext<{
   dataset?: ChartDataSetDTO;
-  drillOption?: ChartDrillOption;
   onRefreshDataset?: () => void;
-  onDrillOptionChange?: (option: ChartDrillOption) => void;
 }>({
   dataset: {},
   onRefreshDataset: undefined,
