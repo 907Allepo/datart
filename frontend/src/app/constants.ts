@@ -210,3 +210,9 @@ export const ChartStyleSectionComponentType = {
   ScorecardConditionalStyle: 'scorecardConditionalStyle',
 };
 
+export enum DownloadFileType {
+  'Pdf' = 'PDF',
+  'Excel' = 'EXCEL',
+  'Image' = 'IMAGE',
+}
+
