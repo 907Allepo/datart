@@ -71,3 +71,8 @@ export const selectSharePassword = createSelector(
   shareState => shareState.sharePassword,
 );
 
+export const sourceSupportDateFieldSelector = createSelector(
+  [selectDomain],
+  shareState => shareState.sourceSupportDateField,
+);
+
