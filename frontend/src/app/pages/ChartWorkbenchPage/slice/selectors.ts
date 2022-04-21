@@ -90,3 +90,8 @@ export const selectChartEditorDownloadPolling = createSelector(
   wb => wb.chartEditorDownloadPolling,
 );
 
+export const sourceSupportDateFieldSelector = createSelector(
+  workbenchSelector,
+  wb => wb.sourceSupportDateField,
+);
+
