@@ -90,3 +90,8 @@ export const selectChartEditorDownloadPolling = createSelector(
   wb => wb.chartEditorDownloadPolling,
 );
 
+export const selectAvailableSourceFunctions = createSelector(
+  workbenchSelector,
+  wb => wb.availableSourceFunctions,
+);
+

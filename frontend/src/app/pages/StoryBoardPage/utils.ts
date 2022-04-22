@@ -87,17 +87,3 @@ export const getStoryPage = (pages: StoryPageOfServer[]) => {
   }));
 };
 
-export const generateShareLink = async (
-  expireDate,
-  enablePassword,
-  storyId: string,
-) => {
-  const result = await generateShareLinkAsync(
-    expireDate,
-    enablePassword,
-    storyId,
-    'STORYBOARD',
-  );
-  return result;
-};
-
