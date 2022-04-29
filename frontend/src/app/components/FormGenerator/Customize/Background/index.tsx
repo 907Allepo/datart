@@ -15,21 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { Checkbox, Form } from 'antd';
-import { NamePath } from 'rc-field-form/lib/interface';
-import React, { FC, memo } from 'react';
-export const InitialQuerySet: FC<{
-  name: NamePath;
-  label: string;
-}> = memo(({ name, label }) => {
-  return (
-    <>
-      <Form.Item valuePropName="checked" name={name}>
-        <Checkbox>{label}</Checkbox>
-      </Form.Item>
-    </>
-  );
-});
 
-export default InitialQuerySet;
+import { Background } from './Background';
+export default Background;
 
