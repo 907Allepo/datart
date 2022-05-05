@@ -19,7 +19,7 @@
 import {
   BoardInfo,
   Dashboard,
-  Widget,
+  WidgetBeta3,
   WidgetData,
   WidgetInfo,
 } from 'app/pages/DashBoardPage/pages/Board/slice/types';
@@ -37,6 +37,6 @@ export interface HistoryEditBoard extends Omit<EditBoardState, 'stack'> {
 
 export interface EditBoardStack {
   dashBoard: Dashboard;
-  widgetRecord: Record<string, Widget>;
+  widgetRecord: Record<string, WidgetBeta3>;
 }
 
