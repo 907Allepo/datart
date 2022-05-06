@@ -84,6 +84,7 @@ export type ImageToolkit = WidgetToolkit & {};
 export const widgetToolkit: ImageToolkit = {
   create: opt => {
     const widget = widgetTpl();
+    widget.id = widgetMeta.widgetTypeId + widget.id;
     widget.parentId = opt.parentId || '';
     widget.dashboardId = opt.dashboardId || '';
     widget.datachartId = opt.datachartId || '';
