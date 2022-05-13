@@ -42,3 +42,8 @@ export enum InteractionAction {
   Dialog = 'dialog',
 }
 
+export enum InteractionFieldRelation {
+  Auto = 'auto',
+  Customize = 'customize',
+}
+
