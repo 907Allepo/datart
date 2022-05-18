@@ -47,3 +47,8 @@ export enum InteractionFieldRelation {
   Customize = 'customize',
 }
 
+export enum InteractionRelationType {
+  Field = 'field',
+  Variable = 'variable',
+}
+
