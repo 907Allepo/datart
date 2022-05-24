@@ -17,16 +17,21 @@
  */
 
 import { useHistory } from 'react-router-dom';
+import useUrlParams from './useUrlParams';
 
 const useDrillThrough = () => {
   const history = useHistory();
+  const { stringify } = useUrlParams();
 
-  const openNewTab = (orgId, relId) => {
-    history.push(`/organizations/${orgId}/vizs/${relId}`);
+  const openNewTab = (orgId, relId, params?: object) => {
+    history.push(`/organizations/${orgId}/vizs/${relId}?${stringify(params)}`);
   };
 
-  const openBrowserTab = (orgId, relId) => {
-    window.open(`/organizations/${orgId}/vizs/${relId}`, '_blank');
+  const openBrowserTab = (orgId, relId, params?: object) => {
+    window.open(
+      `/organizations/${orgId}/vizs/${relId}?${stringify(params)}`,
+      '_blank',
+    );
   };
 
   return [openNewTab, openBrowserTab];
