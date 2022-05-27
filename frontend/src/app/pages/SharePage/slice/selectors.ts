@@ -86,3 +86,13 @@ export const selectAvailableSourceFunctions = createSelector(
   shareState => shareState.availableSourceFunctions,
 );
 
+export const selectSelectedItems = createSelector(
+  [selectDomain],
+  shareState => shareState.selectedItems,
+);
+
+export const selectMultipleSelectedState = createSelector(
+  [selectDomain],
+  shareState => shareState.multipleSelected,
+);
+
