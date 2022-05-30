@@ -126,3 +126,13 @@ export const selectHasVizFetched = createSelector(
   vizState => vizState.hasVizFetched,
 );
 
+export const selectSelectedItems = createSelector(
+  [selectDomain],
+  vizState => vizState.selectedItems,
+);
+
+export const selectMultipleSelect = createSelector(
+  [selectDomain],
+  vizState => vizState.multipleSelect,
+);
+
