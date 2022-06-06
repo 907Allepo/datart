@@ -285,3 +285,12 @@ export async function fetchDataChart(id: string) {
   return convertToChartDto(response?.data);
 }
 
+export async function fetchChartDataSet(requestParams) {
+  const { data } = await request2<ChartDataSetDTO>({
+    method: 'POST',
+    url: `data-provider/execute`,
+    data: requestParams,
+  });
+  return data;
+}
+

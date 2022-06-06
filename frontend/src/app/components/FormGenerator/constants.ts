@@ -52,3 +52,8 @@ export enum InteractionRelationType {
   Variable = 'variable',
 }
 
+export enum InteractionFieldMapper {
+  All = 'all',
+  Customize = 'customize',
+}
+
