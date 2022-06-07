@@ -1708,3 +1708,20 @@ export const getSelectedItemStyles = (
   };
 };
 
+export const contrastSelectedItems = (
+  newSelectedItems: SelectedItem[],
+  oldSelectedItems?: SelectedItem[],
+): boolean => {
+  if (newSelectedItems.length !== oldSelectedItems?.length) {
+    return true;
+  } else if (
+    newSelectedItems.length === oldSelectedItems.length &&
+    newSelectedItems.length
+  ) {
+    const selectedIndexList = oldSelectedItems.map(v => v.index);
+    return !!newSelectedItems.filter(v => !selectedIndexList.includes(v.index))
+      .length;
+  }
+  return false;
+};
+
