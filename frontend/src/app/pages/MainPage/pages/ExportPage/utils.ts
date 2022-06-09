@@ -18,21 +18,11 @@ import { request2 } from 'utils/request';
  * limitations under the License.
  */
 export async function onExport(idList) {
-  //   const response = await request2<string[]>({
-  //     method: 'POST',
-  //     url: `viz/export`,
-  //     data: idList,
-  //   });
-
-  //   mock
   const response = await request2<any>({
     method: 'POST',
-    url: `viz/check/name`,
+    url: `viz/export`,
     data: {
-      name: 'rrrr',
-      orgId: '90fa5a6c58fc45d9bf684e2177690d5b',
-      parentId: null,
-      vizType: 'DATACHART',
+      resources: idList,
     },
   });
   return response?.data;

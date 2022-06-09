@@ -220,3 +220,10 @@ export const KEYBOARD_EVENT_NAME = {
   COMMAND: 'Meta',
 };
 
+// .drt = datart template file
+// .drr = datart resources file
+export enum DrFile {
+  Tpl = '.drt',
+  Src = '.drr',
+}
+
