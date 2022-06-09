@@ -25,3 +25,35 @@ export enum FormItemComponentType {
   MODAL = 'modal',
 }
 
+export enum InteractionMouseEvent {
+  Left = 'left',
+  Right = 'right',
+}
+
+export enum InteractionCategory {
+  JumpToChart = 'jumpToChart',
+  JumpToDashboard = 'jumpToDashboard',
+  JumpToUrl = 'jumpToURL',
+}
+
+export enum InteractionAction {
+  Redirect = 'redirect',
+  Window = 'modal',
+  Dialog = 'dialog',
+}
+
+export enum InteractionFieldRelation {
+  Auto = 'auto',
+  Customize = 'customize',
+}
+
+export enum InteractionRelationType {
+  Field = 'field',
+  Variable = 'variable',
+}
+
+export enum InteractionFieldMapper {
+  All = 'all',
+  Customize = 'customize',
+}
+
