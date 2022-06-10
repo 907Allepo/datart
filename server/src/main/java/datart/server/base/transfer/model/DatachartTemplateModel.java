@@ -18,29 +18,22 @@
 
 package datart.server.base.transfer.model;
 
-import datart.core.entity.Source;
+import datart.core.entity.Datachart;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.io.Serializable;
-import java.util.List;
-import java.util.Map;
+import javax.validation.constraints.NotNull;
 
 @Data
-public class SourceTransferModel extends ResourceTransferModel {
+@EqualsAndHashCode(callSuper = true)
+public class DatachartTemplateModel extends TransferModel {
 
-    private List<MainModel> mainModels;
-
-    private List<Source> parents;
+    @NotNull
+    private Datachart datachart;
 
     @Override
     public String getVizName() {
-        return mainModels.get(0).source.getName();
-    }
-
-    @Data
-    public static class MainModel  implements Serializable {
-        private Source source;
-        private Map<String, byte[]> files;
+        return datachart != null ? datachart.getName() : "DATACHART";
     }
 }
 

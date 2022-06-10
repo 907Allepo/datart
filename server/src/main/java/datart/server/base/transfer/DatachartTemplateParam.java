@@ -16,26 +16,17 @@
  * limitations under the License.
  */
 
-package datart.server.base.transfer.model;
+package datart.server.base.transfer;
 
-import datart.core.base.consts.FileOwner;
-import datart.core.common.Application;
-import datart.server.service.FileService;
+import datart.core.entity.Datachart;
 import lombok.Data;
-
-import java.io.Serializable;
+import lombok.EqualsAndHashCode;
 
 @Data
-public abstract class ResourceTransferModel implements Serializable {
+@EqualsAndHashCode(callSuper = true)
+public class DatachartTemplateParam extends TransferParam {
 
-    private String orgId;
-
-    public String getFileName() {
-        return Application.getBean(FileService.class).getBasePath(FileOwner.EXPORT, null) + "/" + getVizName() + "-" + System.currentTimeMillis() + ".viz";
-
-    }
-
-    public abstract String getVizName();
+    private Datachart datachart;
 
 }
 
