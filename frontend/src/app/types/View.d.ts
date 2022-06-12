@@ -24,6 +24,7 @@ import {
   ColumnPermissionRaw,
   SimpleViewQueryProps,
   ViewSimple,
+  viewType,
 } from '../pages/MainPage/pages/ViewPage/slice/types';
 
 export interface View extends ViewSimple {
@@ -33,5 +34,6 @@ export interface View extends ViewSimple {
   variables: Variable[];
   relVariableSubjects: RowPermissionRaw[];
   relSubjectColumns: ColumnPermissionRaw[];
+  type?: viewType;
 }
 
