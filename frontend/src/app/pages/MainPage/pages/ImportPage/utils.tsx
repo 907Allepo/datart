@@ -15,22 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import { useHistory } from 'react-router-dom';
-
-const useDrillThrough = () => {
-  const history = useHistory();
-
-  const openNewTab = (orgId, relId) => {
-    history.push(`/organizations/${orgId}/vizs/${relId}`);
-  };
-
-  const openBrowserTab = (orgId, relId) => {
-    window.open(`/organizations/${orgId}/vizs/${relId}`, '_blank');
-  };
-
-  return [openNewTab, openBrowserTab];
-};
-
-export default useDrillThrough;
+import { request2 } from 'utils/request';
+export async function onImport(args: {
+  file: FormData;
+  strategy: string;
+  orgId: string;
+}) {
+  const { file, strategy, orgId } = args;
+  try {
+    const response = await request2<any>({
+      method: 'POST',
+      url: `viz/import?strategy=${strategy}&orgId=${orgId}`,
+      data: file,
+    });
+    return true;
+  } catch (error) {
+    return error;
+  }
+}
 
