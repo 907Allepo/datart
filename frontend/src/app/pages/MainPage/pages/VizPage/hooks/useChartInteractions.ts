@@ -36,7 +36,7 @@ import qs from 'qs';
 import { useCallback } from 'react';
 import { isEmpty } from 'utils/object';
 import { urlSearchTransfer } from '../utils';
-import useDrillThrough from './useDrillThrough';
+import useDrillThrough from '../../../../../hooks/useDrillThrough';
 
 const useChartInteractions = ({ openViewDetailPanel, openJumpDialogModal }) => {
   const [
