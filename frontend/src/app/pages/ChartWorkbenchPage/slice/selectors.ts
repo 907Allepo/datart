@@ -100,8 +100,3 @@ export const selectSelectedItems = createSelector(
   wb => wb.selectedItems,
 );
 
-export const selectMultipleSelect = createSelector(
-  workbenchSelector,
-  wb => wb.multipleSelect,
-);
-

@@ -131,8 +131,3 @@ export const selectSelectedItems = createSelector(
   vizState => vizState.selectedItems,
 );
 
-export const selectMultipleSelect = createSelector(
-  [selectDomain],
-  vizState => vizState.multipleSelect,
-);
-
