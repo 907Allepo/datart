@@ -18,44 +18,22 @@
 
 package datart.server.base.transfer.model;
 
-import datart.core.entity.Dashboard;
-import datart.core.entity.Folder;
-import datart.server.base.dto.WidgetDetail;
 import lombok.Data;
 
-import java.io.Serializable;
-import java.util.List;
-import java.util.Map;
-
 @Data
-public class DashboardTransferModel extends ResourceTransferModel {
+public class ResourceModel extends TransferModel {
 
-    private List<MainModel> mainModels;
+    private DashboardResourceModel dashboardResourceModel;
 
-    private List<Folder> parents;
+    private DatachartResourceModel datachartResourceModel;
 
-    private DatachartTransferModel datachartTransferModel;
+    private ViewResourceModel viewResourceModel;
 
-    private ViewTransferModel viewTransferModel;
+    private SourceResourceModel sourceResourceModel;
 
     @Override
     public String getVizName() {
-        return mainModels.get(0).getDashboard().getName();
+        return null;
     }
-
-    @Data
-    public static class MainModel implements Serializable {
-
-        private Dashboard dashboard;
-
-        private Folder folder;
-
-        private List<WidgetDetail> widgets;
-
-        private Map<String, byte[]> files;
-
-    }
-
-
 }
 

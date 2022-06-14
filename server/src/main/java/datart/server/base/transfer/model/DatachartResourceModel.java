@@ -23,16 +23,18 @@ import datart.core.entity.Folder;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Data
-public class DatachartTransferModel extends ResourceTransferModel {
+public class DatachartResourceModel extends TransferModel {
 
     private List<MainModel> mainModels;
 
-    private ViewTransferModel viewExportModel;
-
     private List<Folder> parents;
+
+    private final Set<String> views = new HashSet<>();
 
     @Override
     public String getVizName() {
@@ -41,7 +43,7 @@ public class DatachartTransferModel extends ResourceTransferModel {
 
 
     @Data
-    public static class MainModel  implements Serializable {
+    public static class MainModel implements Serializable {
 
         private Datachart datachart;
 
