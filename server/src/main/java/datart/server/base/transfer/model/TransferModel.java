@@ -18,34 +18,23 @@
 
 package datart.server.base.transfer.model;
 
-import datart.core.entity.Variable;
-import datart.core.entity.View;
+import datart.core.base.consts.FileOwner;
+import datart.core.common.Application;
+import datart.server.service.FileService;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.util.List;
 
 @Data
-public class ViewTransferModel extends ResourceTransferModel {
+public abstract class TransferModel implements Serializable {
 
-    private List<MainModel> mainModels;
+    private String orgId;
 
-    private List<View> parents;
-
-    private SourceTransferModel sourceExportModel;
-
-    @Override
-    public String getVizName() {
-        return mainModels.get(0).view.getName();
+    public String getFileName() {
+        return Application.getBean(FileService.class).getBasePath(FileOwner.EXPORT, null) + "/" + getVizName() + "-" + System.currentTimeMillis() + ".viz";
     }
 
-    @Data
-    public static class MainModel implements Serializable {
+    public abstract String getVizName();
 
-        private View view;
-
-        private List<Variable> variables;
-
-    }
 }
 
