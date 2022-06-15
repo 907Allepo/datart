@@ -91,8 +91,3 @@ export const selectSelectedItems = createSelector(
   shareState => shareState.selectedItems,
 );
 
-export const selectMultipleSelect = createSelector(
-  [selectDomain],
-  shareState => shareState.multipleSelect,
-);
-
