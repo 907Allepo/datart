@@ -16,14 +16,14 @@
  * limitations under the License.
  */
 
-import { BrandContainer } from 'app/components';
+import { LayoutWithBrand } from 'app/components';
 import { ForgetPasswordForm } from './ForgetPasswordForm';
 
 export function ForgetPasswordPage() {
   return (
-    <BrandContainer>
+    <LayoutWithBrand>
       <ForgetPasswordForm />
-    </BrandContainer>
+    </LayoutWithBrand>
   );
 }
 
