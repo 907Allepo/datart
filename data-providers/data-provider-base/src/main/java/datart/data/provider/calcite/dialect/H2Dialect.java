@@ -66,23 +66,23 @@ public class H2Dialect extends H2SqlDialect implements SqlStdOperatorSupport, Fe
         StdSqlOperator operator = symbolOf(call.getOperator().getName());
         switch (operator) {
             case AGG_DATE_YEAR:
-                writer.print("YEAR(" + call.getOperandList().get(0).toString() + ")");
+                writer.print("YEAR(" + call.getOperandList().get(0).toSqlString(this).getSql() + ")");
                 return true;
             case AGG_DATE_QUARTER: {
-                String columnName = call.getOperandList().get(0).toString();
+                String columnName = call.getOperandList().get(0).toSqlString(this).getSql();
                 writer.print("CONCAT(FORMATDATETIME("+columnName+",'Y-'),QUARTER("+columnName+"))");
                 return true;
             }
             case AGG_DATE_MONTH:
-                writer.print("FORMATDATETIME("+call.getOperandList().get(0).toString()+",'yyyy-MM')");
+                writer.print("FORMATDATETIME("+call.getOperandList().get(0).toSqlString(this).getSql()+",'yyyy-MM')");
                 return true;
             case AGG_DATE_WEEK: {
-                String columnName = call.getOperandList().get(0).toString();
+                String columnName = call.getOperandList().get(0).toSqlString(this).getSql();
                 writer.print("CONCAT_WS('-',ISO_YEAR("+columnName+"),RIGHT(100+ISO_WEEK("+columnName+"),2))");
                 return true;
             }
             case AGG_DATE_DAY:
-                writer.print("FORMATDATETIME("+call.getOperandList().get(0).toString()+",'yyyy-MM-dd')");
+                writer.print("FORMATDATETIME("+call.getOperandList().get(0).toSqlString(this).getSql()+",'yyyy-MM-dd')");
                 return true;
             default:
                 break;
