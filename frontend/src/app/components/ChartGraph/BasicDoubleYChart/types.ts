@@ -86,3 +86,12 @@ export type Series = {
   markArea: MarkArea;
 } & LabelStyle;
 
+export interface IntervalConfig {
+  leftMin?: number;
+  leftMax?: number;
+  rightMin?: number;
+  rightMax?: number;
+  leftInterval?: number;
+  rightInterval?: number;
+}
+
