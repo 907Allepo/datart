@@ -20,32 +20,28 @@ package datart.data.provider.calcite.dialect;
 import datart.core.data.provider.StdSqlOperator;
 import org.apache.calcite.sql.SqlCall;
 import org.apache.calcite.sql.SqlWriter;
-import org.apache.calcite.sql.dialect.MssqlSqlDialect;
+import org.apache.calcite.sql.dialect.HiveSqlDialect;
 
 import java.util.EnumSet;
 import java.util.Set;
 import java.util.concurrent.ConcurrentSkipListSet;
 
 import static datart.core.data.provider.StdSqlOperator.*;
-import static datart.core.data.provider.StdSqlOperator.COALESCE;
 
-public class MsSqlStdOperatorSupport extends MssqlSqlDialect implements SqlStdOperatorSupport {
+public class HiveSqlStdOperatorSupport extends HiveSqlDialect implements SqlStdOperatorSupport, FetchAndOffsetSupport {
 
     static ConcurrentSkipListSet<StdSqlOperator> OWN_SUPPORTED = new ConcurrentSkipListSet<>(
-            EnumSet.of(STDDEV, ABS, MEDIAN, ABS, CEILING, FLOOR, POWER, ROUND, SQRT,
-                    EXP, LN, MOD, TRUNC, SIGN, ACOS, ASIN, ATAN, ATAN2, SIN, COS, TAN,
-                    LENGTH, CONCAT, REPLACE, SUBSTRING, LOWER, UPPER, LTRIM, RTRIM, TRIM,
-                    NOW, COALESCE, AGG_DATE_YEAR, AGG_DATE_QUARTER, AGG_DATE_MONTH, AGG_DATE_WEEK, AGG_DATE_DAY));
+            EnumSet.of(AGG_DATE_YEAR, AGG_DATE_QUARTER, AGG_DATE_MONTH, AGG_DATE_WEEK, AGG_DATE_DAY));
 
     static {
         OWN_SUPPORTED.addAll(SUPPORTED);
     }
 
-    public MsSqlStdOperatorSupport() {
+    public HiveSqlStdOperatorSupport() {
         this(DEFAULT_CONTEXT);
     }
 
-    private MsSqlStdOperatorSupport(Context context) {
+    private HiveSqlStdOperatorSupport(Context context) {
         super(context);
     }
 
@@ -62,23 +58,21 @@ public class MsSqlStdOperatorSupport extends MssqlSqlDialect implements SqlStdOp
         StdSqlOperator operator = symbolOf(call.getOperator().getName());
         switch (operator) {
             case AGG_DATE_YEAR:
-                writer.print("YEAR(" + call.getOperandList().get(0).toString() + ")");
+                writer.print("YEAR(" + call.getOperandList().get(0).toSqlString(this).getSql() + ")");
                 return true;
             case AGG_DATE_QUARTER: {
-                String columnName = call.getOperandList().get(0).toString();
-                writer.print("CONCAT_WS('-',YEAR("+columnName+"),(month("+columnName+")+2)/3)");
+                String columnName = call.getOperandList().get(0).toSqlString(this).getSql();
+                writer.print("CONCAT(DATE_FORMAT("+columnName+",'YYYY-'),QUARTER("+columnName+"))");
                 return true;
             }
             case AGG_DATE_MONTH:
-                writer.print("FORMAT(" + call.getOperandList().get(0).toString() + ",'yyyy-MM')");
+                writer.print("DATE_FORMAT(" + call.getOperandList().get(0).toSqlString(this).getSql() + ",'YYYY-MM')");
                 return true;
-            case AGG_DATE_WEEK: {
-                String columnName = call.getOperandList().get(0).toString();
-                writer.print("CONCAT_WS('-', YEAR("+columnName+"), RIGHT(100+DATEPART(ww,"+columnName+"),2))");
+            case AGG_DATE_WEEK:
+                writer.print("DATE_FORMAT(" + call.getOperandList().get(0).toSqlString(this).getSql() + ",'YYYY-ww')");
                 return true;
-            }
             case AGG_DATE_DAY:
-                writer.print("FORMAT(" + call.getOperandList().get(0).toString() + ",'yyyy-MM-dd')");
+                writer.print("DATE_FORMAT(" + call.getOperandList().get(0).toSqlString(this).getSql() + ",'YYYY-MM-dd')");
                 return true;
             default:
                 break;
