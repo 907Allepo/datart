@@ -433,3 +433,10 @@ export interface SelectedItem {
   };
 }
 
+export type IntervalScaleNiceTicksResult = {
+  interval: number;
+  intervalPrecision: number;
+  niceTickExtent: [number, number];
+  extent: [number, number];
+};
+
