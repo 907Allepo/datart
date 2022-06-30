@@ -16,23 +16,24 @@
  * limitations under the License.
  */
 
-import { ChartDataSectionType } from 'app/types/ChartConfig';
+import {
+  RowPermissionRaw,
+  Variable,
+} from '../pages/MainPage/pages/VariablePage/slice/types';
+import {
+  ColumnPermissionRaw,
+  StructViewQueryProps,
+  ViewSimple,
+  ViewType,
+} from '../pages/MainPage/pages/ViewPage/slice/types';
 
-export type ChartRequirement = {
-  [key in Lowercase<keyof PartialSqlAssemblyType>]?: number[] | number;
-};
-
-export type ChartMetadata = {
-  id: string;
-  name: string;
-  icon?: string;
-  requirements?: ChartRequirement[];
-};
-
-type PartialSqlAssemblyType = Pick<
-  typeof ChartDataSectionType,
-  'GROUP' | 'AGGREGATE'
->;
-
-export default ChartMetadata;
+export interface View extends ViewSimple {
+  config: string;
+  model: string;
+  script: string | StructViewQueryProps;
+  variables: Variable[];
+  relVariableSubjects: RowPermissionRaw[];
+  relSubjectColumns: ColumnPermissionRaw[];
+  type?: ViewType;
+}
 
