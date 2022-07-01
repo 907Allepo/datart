@@ -16,24 +16,21 @@
  * limitations under the License.
  */
 
-import {
-  RowPermissionRaw,
-  Variable,
-} from '../pages/MainPage/pages/VariablePage/slice/types';
-import {
-  ColumnPermissionRaw,
-  StructViewQueryProps,
-  ViewSimple,
-  viewType,
-} from '../pages/MainPage/pages/ViewPage/slice/types';
+import { SelectedItem } from 'app/types/ChartConfig';
+import { ECharts } from 'echarts';
+import { ChartMouseEvent } from './Chart';
 
-export interface View extends ViewSimple {
-  config: string;
-  model: string;
-  script: string | StructViewQueryProps;
-  variables: Variable[];
-  relVariableSubjects: RowPermissionRaw[];
-  relSubjectColumns: ColumnPermissionRaw[];
-  type?: viewType;
+export interface ChartSelectionOptions {
+  chart: ECharts;
+  mouseEvents?: ChartMouseEvent[];
+}
+
+export interface IChartSelection {
+  selectedItems: SelectedItem[];
+  doSelect: (params: SelectedItem) => void;
+  clearAll: () => void;
+  removeEvent: () => void;
+  addEvent: () => void;
+  setOptions: (options: ChartSelectionOptions) => void;
 }
 
