@@ -24,4 +24,3 @@ public interface QueryScriptProcessor {
     QueryScriptProcessResult process(QueryScript queryScript);
 
 }
-
