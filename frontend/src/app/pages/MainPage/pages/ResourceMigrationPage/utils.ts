@@ -15,16 +15,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { request2 } from 'utils/request';
 
-import ScoreChart from '../ScoreChart';
+export async function onImport(args: {
+  file: FormData;
+  strategy: string;
+  orgId: string;
+}) {
+  const { file, strategy, orgId } = args;
+  await request2<any>({
+    method: 'POST',
+    url: `viz/import?strategy=${strategy}&orgId=${orgId}`,
+    data: file,
+  });
+  return true;
+}
 
-describe('<ScoreChart />', () => {
-  let component;
-  beforeEach(() => {
-    component = new ScoreChart();
+export async function onExport(idList) {
+  await request2<any>({
+    method: 'POST',
+    url: `viz/export`,
+    data: {
+      resources: idList,
+    },
   });
-  test('it should mount', () => {
-    expect(component).toBeDatartChartModel();
-  });
-});
+  return true;
+}
 

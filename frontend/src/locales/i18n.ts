@@ -59,5 +59,3 @@ export const antdLocales = {
   zh: antd_zh_CN,
 };
 
-
-
