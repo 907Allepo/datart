@@ -24,11 +24,11 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Route, Switch } from 'react-router-dom';
 import { GlobalStyles } from 'styles/globalStyles';
-import { LazyShareChart } from './pages/SharePage/LoadableChart';
+import { LazyShareChart } from './Loadable';
 
 registerTheme('default', echartsDefaultTheme);
 
-export function ShareChartPage() {
+export function Router() {
   const { i18n } = useTranslation();
 
   return (
