@@ -16,10 +16,5 @@
  * limitations under the License.
  */
 
-import { defaultLazyLoad } from 'utils/loadable';
-
-export const LazyShareDashboard = defaultLazyLoad(
-  () => import('./ShareDashboard'),
-  module => module.default,
-);
+export { Router } from './Router';
 
