@@ -24,11 +24,11 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Route, Switch } from 'react-router-dom';
 import { GlobalStyles } from 'styles/globalStyles';
-import { LazyShareDashboard } from './pages/SharePage/LoadableDashbaord';
+import { LazyShareStoryPlayer } from './Loadable';
 
 registerTheme('default', echartsDefaultTheme);
 
-export function ShareDashboardPage() {
+export function Router() {
   const { i18n } = useTranslation();
 
   return (
@@ -41,7 +41,10 @@ export function ShareDashboardPage() {
           <meta name="description" content="Data Art" />
         </Helmet>
         <Switch>
-          <Route path="/shareDashboard/:token" component={LazyShareDashboard} />
+          <Route
+            path="/shareStoryPlayer/:token"
+            component={LazyShareStoryPlayer}
+          />
         </Switch>
         <GlobalStyles />
       </BrowserRouter>
