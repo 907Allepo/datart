@@ -91,3 +91,8 @@ export const selectSelectedItems = createSelector(
   shareState => shareState.selectedItems,
 );
 
+export const selectPageTitle = createSelector(
+  [selectDomain],
+  shareState => shareState.title,
+);
+

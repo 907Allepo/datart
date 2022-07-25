@@ -16,10 +16,5 @@
  * limitations under the License.
  */
 
-import { defaultLazyLoad } from 'utils/loadable';
-
-export const LazyShareStoryPlayer = defaultLazyLoad(
-  () => import('./ShareStoryPlayer'),
-  module => module.default,
-);
+export { Router } from './Router';
 
