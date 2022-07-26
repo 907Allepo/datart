@@ -259,3 +259,9 @@ export enum AuthorizationStatus {
   Error = 'error',
 }
 
+export enum ChartInteractionEvent {
+  Select = 'select',
+  UnSelect = 'unSelect',
+  Drill = 'drill',
+}
+
