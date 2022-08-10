@@ -233,3 +233,8 @@ export enum DatartFileSuffixes {
   Resource = '.drr',
 }
 
+export enum CalculationType {
+  ADD = 'add',
+  SUBTRACT = 'subtract',
+}
+
